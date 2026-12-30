@@ -1,0 +1,13 @@
+<style>#ins{max-width:1180px;margin:14px auto 0;position:relative;background:#fff;border-radius:28px;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}#ins p{flex:1 1 280px}#ins svg{width:1.3em;height:1.3em;vertical-align:-.25em}</style>
+<script>{
+const alone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+navigator.storage?.persist?.().catch(()=>{});
+let ask=null;const box=document.createElement('div');box.id='ins';
+if(!alone){
+ const ios=/iPad|iPhone/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+ const show=(t,b)=>{box.innerHTML=`<p><b>Cài lên máy:</b> <span id="it">${t}</span></p>${b?'<button class="btn small" id="ib">Cài đặt</button>':''}`;document.querySelector('.hero').append(box);if(b)document.querySelector('#ib').onclick=()=>ask.prompt()};
+ if(ios)show('bấm nút Chia sẻ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 6.500 12 3l4 3.500M7 10H5v11h14V10h-2"/></svg> của Safari, chọn “Thêm vào MH chính”, rồi bấm “Thêm”.');
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;show('bấm nút bên cạnh để cài app.',1)});addEventListener('appinstalled',()=>box.remove());
+}
+}</script>
